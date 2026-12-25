@@ -4,6 +4,7 @@ from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense, Dropou
 from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau
 from data_preprocessing import get_generators
 from gpu_config import setup_gpu
+from model_io import save_model
 
 # Setup GPU acceleration
 setup_gpu()
@@ -37,4 +38,4 @@ history = model.fit(train_gen, epochs=20, validation_data=valid_gen, callbacks=c
 
 model.evaluate(test_gen)
 
-model.save('results/custom_cnn.h5') 
+save_model(model, 'custom_cnn.h5')

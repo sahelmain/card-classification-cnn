@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 class PerformanceMonitor:
     """
-    Comprehensive performance monitoring system for production environments.
+    Collect local prediction timing and resource usage.
     Tracks system resources, API performance, and model metrics.
     """
     

@@ -1,101 +1,15 @@
-# 🎴 Card Classification CNN - Enterprise Portfolio Project
+# Experiment notes
 
-## 🚀 **11 Professional Enhancements Successfully Delivered**
+The [course project](README.md) asks how much ImageNet pretraining helps with 53-way playing card classification. The reported test accuracy difference was 26.4 percentage points. The architectures and training schedules also differ, so this comparison cannot isolate the effect of pretraining.
 
-This project demonstrates **comprehensive machine learning and software engineering expertise** through 11 enterprise-grade enhancements.
+## Current training scripts
 
----
+- [Baseline CNN](src/custom_cnn.py) stacks three convolution and pooling blocks, then uses a dense layer and dropout. Training runs for up to 20 epochs.
+- [EfficientNet-B0](src/efficientnet_model.py) trains a classification head on a frozen backbone for up to 10 epochs. It then unfreezes the final 20 backbone layers and fine-tunes for up to 10 more epochs at a lower learning rate.
+- [Evaluation](src/evaluate.py) loads both saved models and evaluates them on the test split. The [separate demo](src/quick_demo.py) uses a different model pair.
 
-## 🏗️ **Complete Enhancement List**
+## Reproducibility limits
 
-### 1. ✅ **GitHub Actions CI/CD Pipeline**
-- Multi-environment testing (Python 3.8, 3.9, 3.10)
-- Automated code quality checks and security scanning
-- Professional DevOps integration
+The report describes 7,624 training, 265 validation and 265 test images. The [directory check](src/verify_dataset.py) verifies split names, matching classes and image extensions. It does not establish that a download contains the original images or that every image decodes correctly.
 
-### 2. ✅ **Docker Containerization** 
-- Multi-stage production builds with security best practices
-- Docker Compose orchestration for development and deployment
-
-### 3. ✅ **Model Visualization Dashboard**
-- Interactive Plotly charts and professional HTML reports
-- Training history and model comparison visualizations
-
-### 4. ✅ **Unit Testing Framework**
-- Comprehensive test suites with professional reporting
-- Automated test discovery and coverage analysis
-
-### 5. ✅ **Flask Web Application**
-- Interactive responsive UI with real-time predictions
-- Professional error handling and modern styling
-
-### 6. ✅ **Advanced Data Augmentation**
-- Multiple pipelines with geometric, color, and texture transformations
-- Professional shadow/highlight generation algorithms
-
-### 7. ✅ **Model Interpretability**
-- Grad-CAM implementation for visual explanations
-- Feature importance and filter visualization
-
-### 8. ✅ **API Documentation & Server**
-- Professional RESTful API with comprehensive endpoints
-- Structured error handling and performance metrics
-
-### 9. ✅ **Database Integration & Logging**
-- Enterprise SQLite with thread-safe operations
-- Comprehensive analytics and event logging
-
-### 10. ✅ **Performance Monitoring**
-- Real-time system resource and API performance tracking
-- Automated alerting and metrics collection
-
-### 11. ✅ **Security & Authentication**
-- JWT token-based authentication system
-- API key management and rate limiting
-
----
-
-## 💼 **Business Value**
-
-### **For Employers**
-- **Production-Ready**: Complete enterprise application architecture
-- **DevOps Expertise**: CI/CD, containerization, monitoring, security
-- **Full-Stack Skills**: Frontend, backend, database, API development
-- **ML Engineering**: Advanced augmentation, interpretability, optimization
-
-### **Technical Excellence** 
-- **Enterprise Architecture** with proper separation of concerns
-- **Security Best Practices** with authentication and monitoring
-- **Scalable Design** with containerization and performance tracking
-- **Professional Documentation** and comprehensive testing
-
----
-
-## 🛠️ **Technology Stack**
-- **ML/AI**: TensorFlow, OpenCV, Scikit-learn
-- **Web**: Flask, Bootstrap, JavaScript
-- **DevOps**: Docker, GitHub Actions, SQLite
-- **Security**: JWT, bcrypt, Rate limiting
-- **Testing**: unittest, pytest, coverage
-
----
-
-## 📈 **Results**
-- **Model Performance**: 81.4% test accuracy
-- **System Performance**: <100ms API response time
-- **Enterprise Ready**: Production deployment capabilities
-- **Portfolio Quality**: Professional showcase for employers
-
----
-
-## 🎯 **Achievement Summary**
-✅ **Transformed** Academic Research → Production System  
-✅ **Delivered** 11 Professional Enhancements → Enterprise Architecture  
-✅ **Demonstrated** Complete Software Development Lifecycle Expertise  
-✅ **Created** Production-Ready ML Application for Portfolio
-
----
-
-**GitHub Repository**: [Card Classification CNN](https://github.com/sahelmain/card-classification-cnn)
-
-*Ready for technical interviews and employer evaluation!* 
+The [current generator](src/data_preprocessing.py) resizes images to 200 × 200 and scales pixels to [0, 1]. Keras EfficientNet-B0 also applies its own rescaling layer. Review this double scaling before interpreting a new run. Record dataset version, random seeds and preprocessing choices alongside any new measurements. The historical report used different input sizes in parts of its description.

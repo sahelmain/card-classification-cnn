@@ -1,39 +1,39 @@
-import os
+"""Check the directory layout expected by the 53-class training scripts."""
 
-def verify_dataset():
-    data_path = 'data'
-    print(f"Looking for data in: {os.path.abspath(data_path)}")
-    print(f"Current working directory: {os.getcwd()}")
-    
-    if not os.path.exists(data_path):
-        print(f"❌ Data path {data_path} doesn't exist")
-        return False
-    
-    required_dirs = ['train', 'valid', 'test']
-    
-    for split in required_dirs:
-        split_path = os.path.join(data_path, split)
-        print(f"Checking: {split_path}")
-        if not os.path.exists(split_path):
-            print(f"❌ Missing {split} directory at {split_path}")
+from pathlib import Path
+
+
+def verify_dataset(data_path="data"):
+    train_labels = None
+    for split in ("train", "valid", "test"):
+        folder = Path(data_path) / split
+        if not folder.is_dir():
+            print(f"Missing directory: {folder}")
             return False
-        
-        classes = os.listdir(split_path)
-        classes = [c for c in classes if os.path.isdir(os.path.join(split_path, c))]
-        
-        print(f"✅ {split}: {len(classes)} classes found")
-        
-        # Count images
-        total_images = 0
-        for class_name in classes:
-            class_path = os.path.join(split_path, class_name)
-            images = [f for f in os.listdir(class_path) if f.lower().endswith(('.jpg', '.jpeg', '.png'))]
-            total_images += len(images)
-        
-        print(f"   📸 Total images in {split}: {total_images}")
-    
-    print("✅ Dataset structure looks good!")
+
+        labels = {p.name for p in folder.iterdir() if p.is_dir()}
+        if len(labels) != 53:
+            print(f"Expected 53 class folders in {folder}, found {len(labels)}.")
+            return False
+        if split == "train":
+            train_labels = labels
+        elif labels != train_labels:
+            print(f"Class names differ from train in {folder}: {sorted(labels ^ train_labels)}")
+            return False
+
+        total = 0
+        for label in sorted(labels):
+            images = sum(
+                1 for p in (folder / label).iterdir()
+                if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png"}
+            )
+            if not images:
+                print(f"No JPG or PNG images in {folder / label}")
+                return False
+            total += images
+        print(f"{split}: {len(labels)} classes, {total} images")
     return True
 
+
 if __name__ == "__main__":
-    verify_dataset() 
+    raise SystemExit(0 if verify_dataset() else 1)

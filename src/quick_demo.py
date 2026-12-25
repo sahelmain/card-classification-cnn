@@ -7,6 +7,7 @@ from tensorflow.keras.models import Model
 from tensorflow.keras.callbacks import EarlyStopping
 from data_preprocessing import get_generators
 from gpu_config import setup_gpu
+from model_io import save_model
 import time
 
 # Setup GPU/CPU acceleration
@@ -82,7 +83,7 @@ cnn_results = lightweight_cnn.evaluate(test_gen, verbose=0)
 print(f"Lightweight CNN - Test Accuracy: {cnn_results[1]:.3f}")
 
 # Save model
-lightweight_cnn.save('results/lightweight_cnn.h5')
+save_model(lightweight_cnn, 'lightweight_cnn.h5')
 
 print("\n🚀 Training MobileNetV2 (Transfer Learning)...")
 start_time = time.time()
@@ -109,7 +110,7 @@ mobilenet_results = mobilenet_model.evaluate(test_gen, verbose=0)
 print(f"MobileNetV2 - Test Accuracy: {mobilenet_results[1]:.3f}")
 
 # Save model
-mobilenet_model.save('results/mobilenet_v2.h5')
+save_model(mobilenet_model, 'mobilenet_v2.h5')
 
 print("\n" + "="*50)
 print("🎉 QUICK DEMO RESULTS SUMMARY")
@@ -121,4 +122,3 @@ print(f"\nMobileNetV2 (Transfer Learning):")
 print(f"  ⏱️  Training Time: {mobilenet_time:.1f}s") 
 print(f"  🎯 Test Accuracy: {mobilenet_results[1]:.3f}")
 print("\n💡 This demonstrates both custom CNN and transfer learning approaches!")
-print("   For production use, train with more epochs for better accuracy.") 

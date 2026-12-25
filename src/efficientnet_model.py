@@ -5,6 +5,7 @@ from tensorflow.keras.models import Model
 from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau
 from data_preprocessing import get_generators
 from gpu_config import setup_gpu
+from model_io import save_model
 
 # Setup GPU acceleration
 setup_gpu()
@@ -51,4 +52,4 @@ history_fine = model.fit(train_gen, epochs=10, validation_data=valid_gen, callba
 
 model.evaluate(test_gen)
 
-model.save('results/efficientnet_b0.h5') 
+save_model(model, 'efficientnet_b0.h5')

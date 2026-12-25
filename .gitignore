@@ -5,6 +5,7 @@ __pycache__/
 *.so
 .Python
 env/
+.venv/
 venv/
 ENV/
 *.egg-info/
@@ -46,4 +47,4 @@ results/*.h5
 results/*.hdf5
 
 # Docker
-logs/ 
+logs/

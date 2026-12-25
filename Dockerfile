@@ -1,5 +1,5 @@
 # Multi-stage build for optimized Docker image
-FROM python:3.9-slim as builder
+FROM python:3.12-slim AS builder
 
 # Set working directory
 WORKDIR /app
@@ -11,11 +11,11 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements and install Python dependencies
-COPY requirements.txt .
+COPY requirements.txt requirements-train.txt ./
 RUN pip install --no-cache-dir --user -r requirements.txt
 
-# Production stage
-FROM python:3.9-slim
+# Runtime stage
+FROM python:3.12-slim
 
 # Create non-root user for security
 RUN groupadd -r appuser && useradd -r -g appuser appuser
@@ -33,8 +33,7 @@ COPY --from=builder /root/.local /home/appuser/.local
 
 # Copy application code
 COPY src/ ./src/
-COPY requirements.txt ./
-COPY README.md ./
+COPY requirements.txt requirements-train.txt ./
 
 # Create necessary directories
 RUN mkdir -p results data/sample && \
@@ -57,4 +56,4 @@ CMD ["python", "src/quick_demo.py"]
 # Metadata
 LABEL maintainer="saazzam@ttu.edu"
 LABEL version="1.0"
-LABEL description="Card Classification CNN with Transfer Learning" 
+LABEL description="Card Classification CNN with Transfer Learning"
